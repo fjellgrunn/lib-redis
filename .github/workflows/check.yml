@@ -1,0 +1,33 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: [22, 24]
+    services:
+      redis:
+        image: redis@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+        ports:
+          - 6379/tcp
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+        env:
+          FJELL_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports['6379'] }}
+      - run: npm run example
+        env:
+          FJELL_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports['6379'] }}
+      - run: git diff --exit-code -- dist && test -z "$(git ls-files --others --exclude-standard dist)"
+      - run: npm pack --dry-run
