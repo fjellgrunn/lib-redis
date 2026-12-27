@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/lib-redis",
     "channel": "source",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -17,7 +17,8 @@
   },
   "integration": {
     "surface": [
-      "RedisStore"
+      "RedisStore",
+      "RedisDecisionStore"
     ],
     "approach": "Use a disposable endpoint with scripting and KEEPTTL support. Exercise expiry and conditional writes on the same key. Close the client even when an assertion fails.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
