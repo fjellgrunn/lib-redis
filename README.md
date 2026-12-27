@@ -1,8 +1,10 @@
 # @fjell/lib-redis · TypeScript
 
+**Release 0.2.0** · [Store Decisions in Redis](DECISIONS.md) with `@fjell/lib-redis/decisions`.
+
 Reads and writes individual Items in Redis. Create a missing key, replace a matching value without extending its lifetime, or remove a matching value.
 
-[Source release 0.1.0](https://github.com/fjellgrunn/lib-redis/tree/979799c3334c8c07696edc094ccdddf304a5b514) · [Tests](tests) · [Integration checks](docs/playbooks.md)
+[Source release 0.2.0](https://github.com/fjellgrunn/lib-redis/releases/tag/v0.2.0) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
 ## Replace one value
 
@@ -15,14 +17,14 @@ Read a complete Item and use it as the expected value in a conditional replaceme
 Use Node.js 22.14+ or 24 with npm. Install this source archive in your application and commit the lockfile.
 
 ```sh
-npm install --save-exact @fjell/lib-redis@https://codeload.github.com/fjellgrunn/lib-redis/tar.gz/979799c3334c8c07696edc094ccdddf304a5b514
+npm install --save-exact https://github.com/fjellgrunn/lib-redis/releases/download/v0.2.0/fjell-lib-redis-0.2.0.tgz
 ```
 
 [API reference](https://getfjell.com/lib-redis.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib-redis) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-lib-redis)
 
 ## Run the example
 
-This is a v0.1.0 source project. Start in a clean checkout with Node.js 22.14+ or 24.
+This is a v0.2.0 source project. Start in a clean checkout with Node.js 22.14+ or 24.
 Run an isolated local Redis instance with scripting and `KEEPTTL` support. CI uses Redis 8 on a dynamically assigned port. The commands below assume a disposable server on port 6379. Tests use private synthetic scopes and never flush the database.
 
 ```sh

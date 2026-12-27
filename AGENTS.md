@@ -1,4 +1,4 @@
-# Using @fjell/lib-redis 0.1.0 with an agent
+# Using @fjell/lib-redis 0.2.0 with an agent
 
 A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.
 
@@ -46,3 +46,7 @@ npm ci && npm test && npm run example && npm pack --dry-run
 The example updates registration zero to shirt 17, reads it back and removes only its own matching record.
 
 The Lua script needs GET, SET, DEL and EVAL. Document the server, persistence and eviction settings separately. The suite uses standalone loopback Redis and does not exercise failover or cluster routing.
+
+## Decision storage
+
+Use the [decision store guide](DECISIONS.md) for this release. Exercise the component contract and the cross-store checks with disposable data. The application owns the scope and the complete record history.
