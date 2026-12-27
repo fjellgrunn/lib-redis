@@ -1,10 +1,24 @@
-[![Fjell · TypeScript · Redis](docs/cover.jpg)](https://getfjell.com/)
+# @fjell/lib-redis · TypeScript
 
-# Fjell Redis for TypeScript
+Reads and writes individual Items in Redis. Create a missing key, replace a matching value without extending its lifetime, or remove a matching value.
 
-**Does the caller know the complete key and need a conditional edit?** A roster screen can cache registration zero for one team season and change a shirt only if the cached record still matches the one it showed. One Redis command decides each outcome.
+[Source release 0.1.0](https://github.com/fjellgrunn/lib-redis/tree/979799c3334c8c07696edc094ccdddf304a5b514) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-[Runnable example](examples/demo.mjs) · [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Fjell field guide](https://getfjell.com/)
+## Replace one value
+
+Read a complete Item and use it as the expected value in a conditional replacement. If the value changed or expired, re-read before retrying. Test that an update preserves the remaining lifetime of an expiring key.
+
+**Public API** · `RedisStore`
+
+## Install in an application
+
+Use Node.js 22.14+ or 24 with npm. Install this source archive in your application and commit the lockfile.
+
+```sh
+npm install --save-exact @fjell/lib-redis@https://codeload.github.com/fjellgrunn/lib-redis/tar.gz/979799c3334c8c07696edc094ccdddf304a5b514
+```
+
+[API reference](https://getfjell.com/lib-redis.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-lib-redis) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-lib-redis)
 
 ## Run the example
 
@@ -15,6 +29,11 @@ Run an isolated local Redis instance with scripting and `KEEPTTL` support. CI us
 export FJELL_REDIS_URL=redis://127.0.0.1:6379
 npm ci && npm run example
 ```
+
+The conditional update changes one field on record 0 to 17. The read returns 17. The conditional removal deletes only that matching value.
+
+<details>
+<summary>Sample application · fixture values and source</summary>
 
 The example updates registration zero to shirt 17, reads it back and removes only its own matching record.
 
@@ -56,6 +75,8 @@ try {
   await client.close();
 }
 ```
+
+</details>
 
 ## When to use it
 
